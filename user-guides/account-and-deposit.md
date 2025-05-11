@@ -4,7 +4,7 @@ Accounts within Prex differ from traditional accounts. They are intended to be i
 
 ## Account Registration
 
-A new account is created within a Prex instance when the supplied identifier is not already in use. The user must first send a supported currency like Sui to a designated Prex wallet address, which can be identified by calling the `ListPaymentMethods` function. As stated in [the introduction](../getting-started#deposit-and-account-registration), Prex is designed to be adaptable to payment methods beyond the cryptocurrency provided in the reference implementation.
+A new account is created within a Prex instance when the supplied identifier is not already in use. The user must first send a supported currency like Sui to a designated Prex wallet address, which can be identified by calling the `ListPaymentMethods` function. As stated in [the introduction](./getting-started#deposit-and-account-registration), Prex is designed to be adaptable to payment methods beyond the cryptocurrency provided in the reference implementation.
 
 ```protobuf
 message PaymentMethod {

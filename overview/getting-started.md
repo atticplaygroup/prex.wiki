@@ -9,7 +9,7 @@ This document illustrates the use of an example service (think of it as an echo 
 > [!NOTE]
 > Prex will be transparent to end users.
 > 
-> This quickstart guide helps you get familiar with Prex, including what it can do and how to interact with it. In practice the end user will use a [user agent](../user-agent) to achieve the same rather than dev tools like cURL. All of them will be transparent to the user except setting an initial budget to pay.
+> This quickstart guide helps you get familiar with Prex, including what it can do and how to interact with it. In practice the end user will use a [user agent](./user-agent) to achieve the same rather than dev tools like cURL. All of them will be transparent to the user except setting an initial budget to pay.
 
 ## Prex Ops
 
@@ -81,7 +81,7 @@ curl http://localhost:3000/v1/services | jq
 
 Upon initial start, there are two pre-existing services, primarily utilized internally by Prex for [quota control](prex#rate-limiting) purposes, which can be disregarded for this demonstration since rate limiting [was disabled during deployment](#deploy-a-prex-instance).
 
-PAID services are uniquely identified within a Prex instance by a `service_global_id`, similar to smart contracts. However, these IDs may not be universally unique across different Prex instances due to the absence of a global consensus mechanism. In cases of ID conflicts, the user agent can select its preferred service. Read more at [Global ID and Conflicts](../service#global-id-and-conflicts).
+PAID services are uniquely identified within a Prex instance by a `service_global_id`, similar to smart contracts. However, these IDs may not be universally unique across different Prex instances due to the absence of a global consensus mechanism. In cases of ID conflicts, the user agent can select its preferred service. Read more at [Global ID and Conflicts](./service#global-id-and-conflicts).
 
 > [!NOTE]
 > The distinction between `service` and `instance`
@@ -97,7 +97,7 @@ Both service providers and end users need to pay for PAID services, including Pr
 > 
 > While the intention is to be permissionless, Prex itself operates on a PAID model. In theory, payments could be made with each use via methods like cryptocurrency or [Stripe](https://stripe.com) (feature in progress). However, to reduce delays or transaction costs, users can opt for "batch payments," essentially creating a pseudo account. The registration process is designed to be sybil-resistant by linking it to deposit, without requiring personal verification like phone numbers.
 
-Currently, account creation involving payment relies on a cryptocurrency called Sui. The specifics are outlined in [the account creation guide](../account-and-deposit#account-registration). For the time being, the [`scripts/register-account.sh`](../../scripts/register-account.sh) script can be used. This script performs the following actions:
+Currently, account creation involving payment relies on a cryptocurrency called Sui. The specifics are outlined in [the account creation guide](./account-and-deposit#account-registration). For the time being, the [`scripts/register-account.sh`](https://github.com/atticplaygroup/prex/blob/main/scripts/register-account.sh) script can be used. This script performs the following actions:
 
 - Generates a new Sui private key, storing it in a YAML configuration file at `${PREX_CONFIG_PATH}`.
 - Requests Sui tokens from a devnet faucet.
@@ -128,7 +128,7 @@ Response example:
 }
 ```
 
-Within Prex, every account has an associated `expireTime`, reflecting the cost of maintaining its presence within the database. Once this time elapses, the account is removed. It's also important to note that the `username` is automatically generated and intended for machine management rather than direct human interaction. It is [derived from the mnemonic phrase](../../cmd/client/client.go#L71) stored within the `seller.yml` file.
+Within Prex, every account has an associated `expireTime`, reflecting the cost of maintaining its presence within the database. Once this time elapses, the account is removed. It's also important to note that the `username` is automatically generated and intended for machine management rather than direct human interaction. It is [derived from the mnemonic phrase](https://github.com/atticplaygroup/prex/blob/main/cmd/client/client.go#L71) stored within the `seller.yml` file.
 
 > [!NOTE]
 > Is storing sensitive mnemonics in plain text a security risk?
@@ -197,7 +197,7 @@ Now, on this Prex instance, users can exchange tokens associated with this servi
 
 In reality, multiple services might offer similar core functionality but differ in quality. For instance, two chatbot services might utilize the same underlying LLM, yet one might have an average response rate of less than 10 tokens per second, while the other's rate is between 10 and 20 tokens per second. Service providers can specify their service quality as they see fit. However, if a provider consistently fails to meet expectations, user agents will likely lose trust and exclude it from future matches. Alternatively, issues can be reported to a central index of services to alert others about the service provider's quality and reputation.
 
-In this instance, service metadata such as the display name and description have been added. Within Prex, this information primarily serves to inform users that trading is possible on this particular instance, rather than facilitating comprehensive service discovery (e.g., "Which service should I use for a specific task?"). For service discovery purposes, a dedicated [PAID search engine](../common-services#index) should be used. Prex is built on Postgres, which is optimized for high-volume OLAP transaction processing rather than complex search queries.
+In this instance, service metadata such as the display name and description have been added. Within Prex, this information primarily serves to inform users that trading is possible on this particular instance, rather than facilitating comprehensive service discovery (e.g., "Which service should I use for a specific task?"). For service discovery purposes, a dedicated [PAID search engine](./common-services#index) should be used. Prex is built on Postgres, which is optimized for high-volume OLAP transaction processing rather than complex search queries.
 
 ### Creating a Sell Order
 
@@ -313,7 +313,7 @@ curl -s -H "Authorization: Bearer ${AUTH_TOKEN}" \
 
 Now we can claim the bought token from the fulfilled order.
 
-Prex supports dynamic token settings for bought tokens via the [`arg_json` argument](../service#token-policy).
+Prex supports dynamic token settings for bought tokens via the [`arg_json` argument](./service#token-policy).
 ```bash
 curl -s -H "Authorization: Bearer ${AUTH_TOKEN}" \
   -H 'Content-Type: application/json' -d '{

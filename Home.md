@@ -2,7 +2,7 @@
 
 ## What is Prex
 
-Prex (PAID Request EXchange) facilitates the matching of client requests with [PAID (Permissionless Autonomous Incentivized Decoupled)](../paid-service) services, aiming to establish an [efficient market](https://www.investopedia.com/terms/e/efficientmarkethypothesis.asp) for requests and services through a [limit order book](https://en.wikipedia.org/wiki/Central_limit_order_book). It seeks to offer a monetization model that is an alternative or complement of advertisement-based revenue generation for contemporary Internet businesses.
+Prex (PAID Request EXchange) facilitates the matching of client requests with [PAID (Permissionless Autonomous Incentivized Decoupled)](./paid-service) services, aiming to establish an [efficient market](https://www.investopedia.com/terms/e/efficientmarkethypothesis.asp) for requests and services through a [limit order book](https://en.wikipedia.org/wiki/Central_limit_order_book). It seeks to offer a monetization model that is an alternative or complement of advertisement-based revenue generation for contemporary Internet businesses.
 
 Traditionally, each company is in charge of the generation and serving of contents. For example YouTube and X build all their service separately.
 
@@ -37,7 +37,7 @@ Prex will, however, replace the 2nd part of content serving with PAID services. 
 
 It aims to provide an alternative or complementary monetization framework to Advertisements for modern Internet business.
 
-See more on the motivation in the [documentation](../paid-service#motivation).
+See more on the motivation in the [documentation](./paid-service#motivation).
 
 ```mermaid
 ---
@@ -84,6 +84,6 @@ Database->>User:video
 
 ## Further Reading
 
-- Read the [quickstart guide](../getting-started) to see what Prex can do.  
-- Read about [the motivation behind PAID services](../paid-service).
-- Compare PAID services [with related technologies](../design-decisions).
+- Read the [quickstart guide](./getting-started) to see what Prex can do.  
+- Read about [the motivation behind PAID services](./paid-service).
+- Compare PAID services [with related technologies](./design-decisions).
