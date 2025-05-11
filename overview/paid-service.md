@@ -25,7 +25,7 @@ Some examples of PAID services include:
 | Mastodon | ❌ | ✅ | ❌ | ✅ | ❌ |
 | Pastbin | ✅ | ❌ | ✅ | ❌ | ❌ |
 
-However, the concept of PAID services is distinct from decentralized applications (dApps). Further details can be found on [the page comparing it to similar technologies](./design-decisions.md#paid-vs-dapps).
+However, the concept of PAID services is distinct from decentralized applications (dApps). Further details can be found on [the page comparing it to similar technologies](./design-decisions#paid-vs-dapps).
 
 ## Motivation
 
@@ -83,7 +83,7 @@ Finally, accounts tied to human identities are becoming less suitable with advan
 
 ### Autonomous
 
-To foster a competitive market where service quality thrives, it's crucial that service providers can transition between options easily and affordably. A cloud-centric strategy is being adopted to promote the freedom of choice for service providers. [Federation](https://github.com/mastodon/mastodon/blob/main/FEDERATION.md), where each node handles a segment of overall requests and an aggregator compiles content from these diverse nodes for users, represents one method to achieve this. Usually, each node must manage its own complete service infrastructure, encompassing separate account management, an activity database, and object storage. This is referred to as vertical autonomy.
+To foster a competitive market where service quality thrives, it's crucial that service providers can transition between options easily and affordably. A cloud-centric strategy is being adopted to promote the freedom of choice for service providers. [Federation](https://github.com/mastodon/mastodon/blob/main/FEDERATION), where each node handles a segment of overall requests and an aggregator compiles content from these diverse nodes for users, represents one method to achieve this. Usually, each node must manage its own complete service infrastructure, encompassing separate account management, an activity database, and object storage. This is referred to as vertical autonomy.
 
 [!figure](TODO)
 

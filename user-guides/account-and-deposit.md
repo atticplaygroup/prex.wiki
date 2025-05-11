@@ -4,7 +4,7 @@ Accounts within Prex differ from traditional accounts. They are intended to be i
 
 ## Account Registration
 
-A new account is created within a Prex instance when the supplied identifier is not already in use. The user must first send a supported currency like Sui to a designated Prex wallet address, which can be identified by calling the `ListPaymentMethods` function. As stated in [the introduction](../overview/getting-started.md#deposit-and-account-registration), Prex is designed to be adaptable to payment methods beyond the cryptocurrency provided in the reference implementation.
+A new account is created within a Prex instance when the supplied identifier is not already in use. The user must first send a supported currency like Sui to a designated Prex wallet address, which can be identified by calling the `ListPaymentMethods` function. As stated in [the introduction](../getting-started#deposit-and-account-registration), Prex is designed to be adaptable to payment methods beyond the cryptocurrency provided in the reference implementation.
 
 ```protobuf
 message PaymentMethod {
@@ -43,7 +43,7 @@ message GetChallengeRequest {
 }
 ```
 
-To prevent double spending of the same deposit, Prex logs transaction identifiers from successful deposits as invalidation markers (a.k.a. nullifiers). To avoid an indefinite increase in the number of these markers, a transaction will expire after a time period defined by `MESSAGE_AUTH_TIMEOUT` from the `start_time`. After this timeout, these invalidation markers can be removed from the database using [scheduled maintenance tasks](admin.md#scheduled-cleaning-of-inactive-accounts-and-users).
+To prevent double spending of the same deposit, Prex logs transaction identifiers from successful deposits as invalidation markers (a.k.a. nullifiers). To avoid an indefinite increase in the number of these markers, a transaction will expire after a time period defined by `MESSAGE_AUTH_TIMEOUT` from the `start_time`. After this timeout, these invalidation markers can be removed from the database using [scheduled maintenance tasks](admin#scheduled-cleaning-of-inactive-accounts-and-users).
 
 See `scripts/register-account.sh` for an example usage.
 
@@ -51,7 +51,7 @@ See `scripts/register-account.sh` for an example usage.
 
 Following registration, login is achieved through conventional username and password authentication. Upon successful login, a JWT is issued to authorize the account. Each session will automatically terminate after a duration defined by `SESSION_TIMEOUT`.
 
-Support for OAuth 2.0 and other contemporary authentication methods might be integrated in the future. However, this is not the primary focus, as Prex accounts are designed to be simple and easily replaceable, with the exception of special accounts such as [administrator account](./admin.md).
+Support for OAuth 2.0 and other contemporary authentication methods might be integrated in the future. However, this is not the primary focus, as Prex accounts are designed to be simple and easily replaceable, with the exception of special accounts such as [administrator account](./admin).
 
 See `scripts/login-account.sh` for a usage example.
 

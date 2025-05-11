@@ -14,7 +14,7 @@ Results similar to the following can be obtained:
           3 | b75e0c74-f08e-4690-8910-c70f9e43ba8c | i am an example service | {"unit_price":1}    | exchange.prex.proto.ProductTokenPolicy
 ```
 
-The initial two services are [integrated services](./quota.md#internal-free-and-sold-quota) used internally by Prex. The third service is an external example service.
+The initial two services are [integrated services](./quota#internal-free-and-sold-quota) used internally by Prex. The third service is an external example service.
 
 ## Token Policy
 
@@ -60,7 +60,7 @@ The service registration process is performed manually. This is because it is ch
 
 ## Service Discovery
 
-Prex operators may identify reputable services that are widely recognized by users for profit optimization. It is beyond the scope of Prex to store metadata such as service popularity, especially in real time. It may reference an [index](./common-services.md#index) service for such information.
+Prex operators may identify reputable services that are widely recognized by users for profit optimization. It is beyond the scope of Prex to store metadata such as service popularity, especially in real time. It may reference an [index](./common-services#index) service for such information.
 
 ## Server monitoring
 

@@ -1,6 +1,6 @@
 # Orders
 
-Within Prex, items, primarily [quota](./quota.md), are exchanged using limit order book. Each instance is claimed to implement a [service](./service.md) by a service provider. To utilize quota, a sell order must be matched, an access token claimed, and then activated, as detailed in the [quota lifecycle](./quota.md#external-service-quota). The following outlines the processes of order matching and token claiming.
+Within Prex, items, primarily [quota](./quota), are exchanged using limit order book. Each instance is claimed to implement a [service](./service) by a service provider. To utilize quota, a sell order must be matched, an access token claimed, and then activated, as detailed in the [quota lifecycle](./quota#external-service-quota). The following outlines the processes of order matching and token claiming.
 
 ## Place Active Orders
 
@@ -37,7 +37,7 @@ message ClaimTokenRequest {
 
 -   `name` refers to the [resource name](https://google.aip.dev/122) for fulfilled orders.
 -   `audience` indicates the identifier of the target service given by user. This may switch a provider given one in the future.
--   [`token policy` is explained in the service section](./service.md#token-policy).
+-   [`token policy` is explained in the service section](./service#token-policy).
 
 ### Seller Regulation
 

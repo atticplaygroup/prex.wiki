@@ -2,7 +2,7 @@
 
 ## Federation vs Cloud-based
 
-As [previously discussed](./paid-service.md#autonomous), a cloud-based solution is preferred because it doesn't require operators to have a full stack of skills and facilitates easy service switching.
+As [previously discussed](./paid-service#autonomous), a cloud-based solution is preferred because it doesn't require operators to have a full stack of skills and facilitates easy service switching.
 
 ## PAID vs dApps
 
@@ -12,11 +12,11 @@ Traders using Prex instances, however, are encouraged to withdraw funds frequent
 
 ## Disallow bots or allow
 
-As mentioned the [Permissionless](./paid-service.md#permissionless) section, PAID services don't require human verification to defend against Sybil attacks because all operations involve payment.
+As mentioned the [Permissionless](./paid-service#permissionless) section, PAID services don't require human verification to defend against Sybil attacks because all operations involve payment.
 
 ## Disallow order resale or allow
 
-It is preferable to permit the resale of access tokens by traders. They can contribute to price stabilization while ensuring the revenue of service providers, fostering a healthy [market](./paid-service.md#incentivized) for all involved parties.
+It is preferable to permit the resale of access tokens by traders. They can contribute to price stabilization while ensuring the revenue of service providers, fostering a healthy [market](./paid-service#incentivized) for all involved parties.
 
 Denial-of-service attacks are possible if a trader accumulates a significant quantity of access tokens. However, in this scenario, the attacker incurs a substantial financial cost.
 

@@ -14,13 +14,13 @@ This approach is compatible with commercial gateways like Azure's [`rate-limit-b
 
 ## Quota for External Services
 
-Within Prex, the first step is to acquire quota by [matching](./order-matching.md#match-orders) orders from the `active_orders` table. Subsequently, one must [claim](./order-matching.md#claim-tokens-from-orders) them to request Prex to sign and issue JWT tokens. Finally, the quota is revealed to its intended external service and activated. The JWT token will then be consumed, and the target service will begin tracking quota usage. The activation process may be skipped, with the token being automatically activated upon its first use.
+Within Prex, the first step is to acquire quota by [matching](./order-matching#match-orders) orders from the `active_orders` table. Subsequently, one must [claim](./order-matching#claim-tokens-from-orders) them to request Prex to sign and issue JWT tokens. Finally, the quota is revealed to its intended external service and activated. The JWT token will then be consumed, and the target service will begin tracking quota usage. The activation process may be skipped, with the token being automatically activated upon its first use.
 
 Quota intended for services outside of Prex are simply classified as sold quota. They do not require the bootstrapping process using complimentary quota, as this is handled within Prex instances.
 
 ## Adaptive Management
 
-As noted in the [administrator section](./admin.md#maintain-free-and-sold-quota), Prex operators must oversee the distribution of quota. Prex operators and external service maintainers may delegate this function to third parties, potentially using mechanisms such as PID controllers.
+As noted in the [administrator section](./admin#maintain-free-and-sold-quota), Prex operators must oversee the distribution of quota. Prex operators and external service maintainers may delegate this function to third parties, potentially using mechanisms such as PID controllers.
 
 Pricing algorithms can be complex and are outside the scope of Prex itself. However, a simple option is to forgo a pricing strategy and simply follow the market.
 
@@ -35,4 +35,4 @@ An automated trading system can establish accounts on various Prex instances, ac
 > [!CAUTION]
 > Security considerations for high-volume trading on Prex instances
 > 
-> When engaging in high-volume trading, it is imperative to consider the security of the accounts involved. This may involve implementing multi-factor authentication. Furthermore, it is essential to trust the Prex instance and evaluate the risk of defaults, which small users treat as disposable, as discussed in the [accounts and deposit](./account-and-deposit.md) section. Consult the [Byzantine faults](./byzantine-faults.md) section for more details.
+> When engaging in high-volume trading, it is imperative to consider the security of the accounts involved. This may involve implementing multi-factor authentication. Furthermore, it is essential to trust the Prex instance and evaluate the risk of defaults, which small users treat as disposable, as discussed in the [accounts and deposit](./account-and-deposit) section. Consult the [Byzantine faults](./byzantine-faults) section for more details.
