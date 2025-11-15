@@ -9,14 +9,9 @@ Start a Prex server:
 prex server start --environment=./.env
 ```
 
-Start an HTTP gateway:
-```bash
-prex server gateway --grpc-port=50051 --bind-port=3000 --grpc-host=localhost
-```
-
 Run both commands and test with
 ```bash
-curl http://localhost:3000/v1/ping
+curl http://localhost:50052/exchange.v1.ExchangeService/Ping
 ```
 Expected response:
 ```json

@@ -8,13 +8,15 @@
     - [x] Option to disable quota control
     - [ ] API tests for withdraw and related cron jobs
 - [x] Guides
-    - [x] An echo server
+    - [x] An storage server
     - [x] Move registration to a separate guide
     - [x] CLI tool for transferring money
 - [ ] How-Tos
     - [ ] Build a chatbot
-    - [ ] Build an email server
+    - [x] Build an email server
+- [ ] Demo application
 - [ ] Configuration
+- [ ] Contribution guidelines
 - [ ] Reference
 
 ## PAID Services
@@ -23,25 +25,24 @@
 
 - [ ] Prex
     - [x] Allow unauthenticated GET methods for resources
-    - [ ] Resale fulfilled but haven't claimed orders
-        - [ ] Separate service provider and seller
-        - [ ] Add user type `provider`
-            - [ ] Verify signature in registration
-            - [ ] Only allow providers to place sell order unless reselling
-    - [ ] API tests for withdrawal
     - [ ] Sponsoring other accounts to pay
+    - [ ] Clean withdrawals too stale with low priority fees
     - [ ] Unify payments like blockchains, traditional payments like Stripe, and from other Prex instances
-    - [ ] Repeated order match until it `bid_quantity` is reached
-    - [ ] Different methods can cost different units of quota, or based on timeout
-    - [ ] Specify the set of trusted sellers in order matching
+    - [ ] Replay withdrawals with the same transaction digest
 - [ ] User agent
     - [x] Basic functionality
         - [x] Automate quota fetching for Prex itself
-    - [ ] Budget Pacing algorithm
+    - [ ] ~~Budget Pacing algorithm~~
+    - [ ] Aggregate reputation, quality, and price information from indices
+        - [ ] Dynamically adjust trust among indexes
+    - [ ] Decouple Pkv block broker and wallet (exchanger) logic. Make them reuseable in general.
 - [ ] External PAID Services
+    - [ ] Add or remove trusted exchanges
+    - [ ] Resale of remaining balances and storage in pkv
     - [ ] Library for token auth
     - [ ] Dynamic pricing algorithm for token issue based on service load
-    - [ ] Protocol to resolve global service ID conflicts
+    - [x] Protocol to resolve global service ID conflicts
+    - [ ] Refactor session management of Pkv into a reuseable library
 
 ### Special Purpose
 
@@ -56,19 +57,15 @@
         - [ ] Model training
             - [ ] Spam classifier
         - [ ] Model inference
-- [ ] PAID Storage
+- [x] PAID Storage
     - [x] Cache
-    - [ ] NoSQL DB
-    - [ ] Object storage
+    - [x] NoSQL DB
+    - [x] Object storage
 
 ## Non-PAID Services
 
 - [ ] A Separate Authentication Server
-    - [ ] WebAuthn registration and authentication
-    - [ ] OAuth registration and authentication
-    - [ ] Integrate with Prex
-        - [ ] OAuth registration and authentication
-        - [ ] Move free quota service to Authentication server
+    - [ ] OAuth registration and authentication for email demo application
 - [ ] User tracking
     - [ ] Fraud detection
 - [ ] Model training
